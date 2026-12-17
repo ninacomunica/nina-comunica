@@ -542,79 +542,32 @@
 
 <script>
 /* ================================================================
-   DADOS MOCKADOS
-   Substitua por carregarDados() com Google Sheets quando pronto
+   INTEGRAÇÃO GOOGLE PLANILHAS
+   Para atualizar qualquer informação, edite a planilha:
+   "Nina Comunica – Dados" no Google Sheets.
+   O site atualiza automaticamente ao ser carregado.
 ================================================================ */
-const DADOS = {
-  horarios: [
-    {Dia:"Segunda-feira",Horario:"07:30 – 12:00",Servico:"Consulta médica",Obs:"Agendamento"},
-    {Dia:"Segunda-feira",Horario:"13:00 – 16:30",Servico:"Consulta médica",Obs:"Agendamento"},
-    {Dia:"Terça-feira",Horario:"07:30 – 12:00",Servico:"Acolhimento",Obs:"Livre demanda"},
-    {Dia:"Terça-feira",Horario:"13:00 – 16:30",Servico:"Acolhimento",Obs:"Livre demanda"},
-    {Dia:"Quarta-feira",Horario:"07:30 – 12:00",Servico:"Saúde Mental / Pré-natal",Obs:"Agendamento"},
-    {Dia:"Quarta-feira",Horario:"13:00 – 16:30",Servico:"Planejamento Familiar",Obs:"Agendamento"},
-    {Dia:"Quinta-feira",Horario:"07:30 – 12:00",Servico:"Pré-natal",Obs:"Agendamento"},
-    {Dia:"Quinta-feira",Horario:"13:00 – 16:30",Servico:"Hiperdia",Obs:"Agendamento"},
-    {Dia:"Sexta-feira",Horario:"07:30 – 12:00",Servico:"Visita domiciliar",Obs:"Com equipe"},
-    {Dia:"Sexta-feira",Horario:"13:00 – 16:30",Servico:"Visita domiciliar",Obs:"Com equipe"},
-  ],
-  agendaMedica: [
-    {dia:"Segunda",manha:"Atendimento",tarde:"Atendimento"},
-    {dia:"Terça",manha:"Acolhimento",tarde:"Acolhimento"},
-    {dia:"Quarta",manha:"Saúde Mental",tarde:"Planejamento Familiar"},
-    {dia:"Quinta",manha:"Pré-natal",tarde:"Hiperdia"},
-    {dia:"Sexta",manha:"Visita Domiciliar",tarde:"Visita Domiciliar"},
-  ],
-  agendaEnfermeira: [
-    {dia:"Segunda",manha:"Atendimento / Curativo",tarde:"Vacinação"},
-    {dia:"Terça",manha:"Acolhimento",tarde:"Pré-natal"},
-    {dia:"Quarta",manha:"Coleta de sangue",tarde:"Grupo de autocuidado"},
-    {dia:"Quinta",manha:"Puericultura",tarde:"Hiperdia"},
-    {dia:"Sexta",manha:"Visita Domiciliar",tarde:"Visita Domiciliar"},
-  ],
-  agendaEMulti: [
-    {dia:"Quarta 21/10",profissional:"Assistente Social (Residente)",turno:"Tarde",atividade:"Atendimento individual · Planejamento familiar · Visita domiciliar"},
-    {dia:"Quarta 21/10",profissional:"Fisioterapeuta (Residente)",turno:"Tarde",atividade:"Atendimento individual"},
-    {dia:"Quarta 21/10",profissional:"Nutricionista (Residente)",turno:"Tarde",atividade:"Grupo de autocuidado · Atendimento individual"},
-    {dia:"Sexta 23/10",profissional:"Educador(a) Físico(a) (Preceptor)",turno:"Manhã",atividade:"Grupo de atividade física"},
-    {dia:"Quarta 28/10",profissional:"Educador(a) Físico(a) (Residente)",turno:"Manhã",atividade:"Grupo de autocuidado"},
-    {dia:"Quarta 28/10",profissional:"Psicólogo(a) (Preceptor)",turno:"Manhã",atividade:"Grupo de autocuidado"},
-    {dia:"Sexta 30/10",profissional:"Educador(a) Físico(a) (Preceptor)",turno:"Manhã",atividade:"Grupo de atividade física"},
-  ],
-  agendaOdonto: [
-    {data:"04/11/2026",dia:"Quarta",local:"Nina Liberato",equipe:"Vinícius",turnoTarde:"X"},
-    {data:"03/11/2026",dia:"Terça",local:"Divinópolis",equipe:"Vinícius",turnoTarde:"X"},
-    {data:"05/11/2026",dia:"Quinta",local:"São Francisco II e III",equipe:"Vinícius",turnoTarde:"X"},
-    {data:"06/11/2026",dia:"Sexta",local:"Associação Geraldo Martins",equipe:"Vinícius",turnoTarde:"X"},
-  ],
+
+// ── Links CSV de cada aba da planilha ──
+const CSV = {
+  Horarios:        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=0&single=true&output=csv",
+  AgendaMedica:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=1&single=true&output=csv",
+  AgendaEnfermeira:"https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=2&single=true&output=csv",
+  AgendaEMulti:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=3&single=true&output=csv",
+  AgendaOdonto:    "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=4&single=true&output=csv",
+  Servicos:        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=5&single=true&output=csv",
+  Campanhas:       "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=6&single=true&output=csv",
+  Informes:        "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=7&single=true&output=csv",
+  Contato:         "https://docs.google.com/spreadsheets/d/e/2PACX-1vRfr_v598Pij6NLiDP67dldEUhStXr2Sw4lqhtRXGO1KQRzGve77Dmp7pkC1ko-uJhPjqeHO4_o7vEm/pub?gid=8&single=true&output=csv",
+};
+
+// ── Dados de autocuidado e ACS (fixos no código — não vêm da planilha) ──
+const DADOS_FIXOS = {
   acs: [
     {nome:"Elizabete",microarea:"A1",area:"Microárea A1",telefone:"81 9 9361-7134",cor:"acs-rosa"},
     {nome:"Marciel",microarea:"A2",area:"Microárea A2",telefone:"81 9 9537-9616",cor:"acs-amarelo"},
     {nome:"José Luiz",microarea:"A3",area:"Microárea A3",telefone:"81 9 9311-6109",cor:"acs-laranja"},
     {nome:"Kelma",microarea:"A4",area:"Microárea A4",telefone:"81 9 2142-9027",cor:"acs-vermelho"},
-  ],
-  informes: [
-    {url:"https://i.ibb.co/TDD6xN4f/Icone-Nina.png",legenda:"Exemplo de informe — substitua pela URL da imagem real no ImgBB"},
-  ],
-  servicos: [
-    {titulo:"Consulta médica",desc:"Atendimento clínico geral, renovação de receitas e encaminhamentos."},
-    {titulo:"Vacinação",desc:"Vacinas do calendário nacional para todas as idades, inclusive gripe."},
-    {titulo:"Pré-natal",desc:"Acompanhamento da gestação com consultas e exames de rotina."},
-    {titulo:"Puericultura",desc:"Acompanhamento do crescimento e desenvolvimento das crianças."},
-    {titulo:"Grupo Hiperdia",desc:"Grupo de apoio para pacientes com hipertensão e diabetes."},
-    {titulo:"Coleta de sangue",desc:"Coleta de exames laboratoriais às sextas-feiras, em jejum."},
-    {titulo:"Curativo e procedimentos",desc:"Realização de curativos simples e procedimentos de baixa complexidade."},
-    {titulo:"Dispensação de medicamentos",desc:"Retirada de medicamentos da farmácia básica do SUS."},
-    {titulo:"Atividades físicas (eMulti)",desc:"Exercícios orientados pelo educador físico nas quartas e sextas-feiras."},
-    {titulo:"Acolhimento",desc:"Escuta qualificada e direcionamento para o serviço mais adequado."},
-    {titulo:"Odontomóvel",desc:"Atendimento odontológico itinerante — consulte a agenda de datas."},
-  ],
-  campanhas: [
-    {Dia:"12",Mes:"Nov",Titulo:"Novembro Azul – Saúde do Homem",Descricao:"Roda de conversa e orientações sobre prevenção do câncer de próstata · 9h, sala de reunião"},
-    {Dia:"19",Mes:"Nov",Titulo:"Dia Mundial da Diabetes",Descricao:"Aferição de glicemia gratuita e orientações nutricionais · 8h – 11h, recepção da UBS"},
-    {Dia:"26",Mes:"Nov",Titulo:"Grupo Hiperdia – Novembro",Descricao:"Encontro mensal do grupo · Terça-feira, 8h – 10h, sala de reunião"},
-    {Dia:"03",Mes:"Dez",Titulo:"Campanha de Vacinação Infantil",Descricao:"Atualização do cartão vacinal para crianças de 0 a 5 anos · Livre demanda"},
-    {Dia:"10",Mes:"Dez",Titulo:"Atividade de Encerramento do Ano",Descricao:"Celebração com a comunidade · 9h, área externa"},
   ],
   autocuidado: [
     {emoji:"💉",titulo:"Como guardar a insulina",resumo:"Insulina aberta deve ficar fora da geladeira, em local fresco e longe do sol.",dicas:["Insulina fechada: guardar na geladeira entre 2°C e 8°C.","Insulina aberta: pode ficar em temperatura ambiente (até 25°C) por até 28 dias.","Nunca deixar no freezer, no sol ou dentro do carro.","Verificar sempre a validade e a aparência antes de aplicar.","Em caso de dúvida, procure a enfermeira ou o médico da UBS."]},
@@ -624,14 +577,108 @@ const DADOS = {
     {emoji:"🥗",titulo:"Alimentação e estilo de vida saudável",resumo:"Pequenas mudanças no dia a dia ajudam muito no controle da pressão e do açúcar.",dicas:["Reduza o sal: evite saleiro na mesa e alimentos ultraprocessados.","Prefira frutas, verduras, legumes e grãos integrais.","Beba pelo menos 6 a 8 copos de água por dia.","Caminhe pelo menos 30 minutos por dia, 5 dias na semana.","Evite bebidas alcoólicas e cigarro.","Participe das atividades físicas da eMulti nas quartas e sextas!"]},
     {emoji:"😴",titulo:"Saúde mental e bem-estar",resumo:"Cuidar da mente é tão importante quanto cuidar do corpo.",dicas:["Durma de 7 a 8 horas por noite, mantendo horários regulares.","Reserve momentos de lazer e atividades que você gosta.","Converse com alguém de confiança quando estiver preocupado.","Se estiver muito triste, ansioso ou sem ânimo, procure a UBS.","O serviço de saúde mental pode ser acessado por encaminhamento na UBS."]},
   ],
-  contato:{
-    telefone:"(81) 9 9999-9999",
-    endereco:"Rua das Flores, s/n · Bairro Nina Liberato · Caruaru – PE",
-    horarioFuncionamento:"Segunda a Sexta: 07h às 17h",
-    mapsLink:"https://maps.google.com/?q=UBS+Nina+Liberato+Caruaru",
-  },
-  ultimaAtualizacao: new Date().toLocaleDateString("pt-BR"),
 };
+
+// ── Variável global de dados (preenchida ao carregar) ──
+let DADOS = {};
+
+// ── Parser de CSV robusto (suporta vírgulas dentro de aspas) ──
+function parseCSV(texto) {
+  const linhas = texto.trim().split(/\r?\n/);
+  if (linhas.length < 2) return [];
+  const cabecalho = parseLinha(linhas[0]);
+  return linhas.slice(1)
+    .filter(l => l.trim() !== "")
+    .map(l => {
+      const valores = parseLinha(l);
+      return Object.fromEntries(cabecalho.map((c, i) => [c.trim(), (valores[i] || "").trim()]));
+    });
+}
+function parseLinha(linha) {
+  const resultado = [];
+  let atual = "", dentroAspas = false;
+  for (let i = 0; i < linha.length; i++) {
+    const ch = linha[i];
+    if (ch === '"') {
+      if (dentroAspas && linha[i+1] === '"') { atual += '"'; i++; }
+      else { dentroAspas = !dentroAspas; }
+    } else if (ch === ',' && !dentroAspas) {
+      resultado.push(atual); atual = "";
+    } else {
+      atual += ch;
+    }
+  }
+  resultado.push(atual);
+  return resultado;
+}
+
+// ── Busca todas as abas em paralelo ──
+async function carregarPlanilha() {
+  try {
+    const [
+      resH, resAM, resAE, resEMulti, resAO,
+      resS, resC, resI, resCt
+    ] = await Promise.all(Object.values(CSV).map(url => fetch(url)));
+
+    const [
+      txtH, txtAM, txtAE, txtEMulti, txtAO,
+      txtS, txtC, txtI, txtCt
+    ] = await Promise.all([
+      resH.text(), resAM.text(), resAE.text(), resEMulti.text(), resAO.text(),
+      resS.text(), resC.text(), resI.text(), resCt.text()
+    ]);
+
+    // Horários
+    DADOS.horarios = parseCSV(txtH);
+
+    // Agendas Médica e Enfermeira
+    DADOS.agendaMedica    = parseCSV(txtAM).map(r=>({dia:r.Dia,manha:r.Manha,tarde:r.Tarde}));
+    DADOS.agendaEnfermeira= parseCSV(txtAE).map(r=>({dia:r.Dia,manha:r.Manha,tarde:r.Tarde}));
+
+    // Agenda eMulti
+    DADOS.agendaEMulti = parseCSV(txtEMulti).map(r=>({
+      dia:r.Dia, profissional:r.Profissional, turno:r.Turno, atividade:r.Atividade
+    }));
+
+    // Agenda Odontomóvel
+    DADOS.agendaOdonto = parseCSV(txtAO).map(r=>({
+      data:r.Data, dia:r.Dia, local:r.Local, equipe:r.Equipe
+    }));
+
+    // Serviços
+    DADOS.servicos = parseCSV(txtS).map(r=>({titulo:r.Titulo, desc:r.Descricao}));
+
+    // Campanhas
+    DADOS.campanhas = parseCSV(txtC);
+
+    // Informes
+    DADOS.informes = parseCSV(txtI).map(r=>({url:r.Url, legenda:r.Legenda}));
+
+    // Contato: converte array {Campo, Valor} em objeto
+    const contatoArr = parseCSV(txtCt);
+    DADOS.contato = {};
+    contatoArr.forEach(r => { DADOS.contato[r.Campo] = r.Valor; });
+
+    // Dados fixos (não vêm da planilha)
+    DADOS.acs         = DADOS_FIXOS.acs;
+    DADOS.autocuidado = DADOS_FIXOS.autocuidado;
+    DADOS.ultimaAtualizacao = new Date().toLocaleDateString("pt-BR");
+
+    console.log("✅ Planilha carregada com sucesso!");
+
+  } catch (erro) {
+    console.warn("⚠️ Erro ao carregar planilha:", erro);
+    // Fallback: dados mínimos para não quebrar o site
+    DADOS = {
+      horarios:[], agendaMedica:[], agendaEnfermeira:[],
+      agendaEMulti:[], agendaOdonto:[], servicos:[], campanhas:[],
+      informes:[], contato:{telefone:"",endereco:"",horarioFuncionamento:"",mapsLink:"#"},
+      acs: DADOS_FIXOS.acs,
+      autocuidado: DADOS_FIXOS.autocuidado,
+      ultimaAtualizacao: new Date().toLocaleDateString("pt-BR"),
+    };
+  }
+}
 
 /* ================================================================
    RENDERIZAÇÃO
@@ -819,7 +866,10 @@ function instalarApp(){
 }
 
 /* ── INIT ── */
-window.addEventListener("load",()=>{
+window.addEventListener("load", async ()=>{
+  // Carrega dados da planilha antes de renderizar
+  await carregarPlanilha();
+
   renderizarHorarios();
   renderizarAgendaMedica();
   renderizarAgendaEnfermeira();
@@ -832,6 +882,7 @@ window.addEventListener("load",()=>{
   renderizarAutocuidado();
   renderizarContato();
   iniciarDots();
+
   const loading=document.getElementById("loading");
   loading.style.opacity="0";
   setTimeout(()=>loading.style.display="none",350);
